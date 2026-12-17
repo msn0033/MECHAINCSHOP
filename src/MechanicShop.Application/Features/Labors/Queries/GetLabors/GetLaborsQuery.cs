@@ -7,7 +7,7 @@ using System.Text;
 
 namespace MechanicShop.Application.Features.Labors.Queries.GetLabors
 {
-    public class GetLaborsQuery : ICachedQuery<Result<List<LaborDto>>
+    public class GetLaborsQuery : ICachedQuery<Result<List<LaborDto>>>
     {
         public string CacheKey => $"labors";
 

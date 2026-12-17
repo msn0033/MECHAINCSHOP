@@ -69,7 +69,7 @@ namespace MechanicShop.Infrastructure.Services
 
             return await _context.WorkOrders
                 .AnyAsync(a =>
-                            a.VehicleId ==vehicleId &&
+                            a.VehicleId == vehicleId &&
                             (excludeWorkOrderId == null || a.Id != excludeWorkOrderId) &&
                             a.StartAtUtc < endAt &&
                             a.EndAtUtc > startAt);
@@ -77,8 +77,8 @@ namespace MechanicShop.Infrastructure.Services
 
         public Result<Success> ValidteMinimumRequirement(DateTimeOffset startAt, DateTimeOffset endAt)
         {
-          if((endAt - startAt)<TimeSpan.
-                FromMinutes(_appSettings.MinimumAppointmentDurationInMinutes))
+            if ((endAt - startAt) < TimeSpan.
+                  FromMinutes(_appSettings.MinimumAppointmentDurationInMinutes))
             {
                 return Error.Conflict("WorkOrder_TooShort",
                 $"WorkOrder duration must be at least {_appSettings.MinimumAppointmentDurationInMinutes} minutes.");

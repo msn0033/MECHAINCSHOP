@@ -9,9 +9,9 @@ namespace MechanicShop.Infrastructure.RealTime
     public class SignalRWorkOrderNotifier(IHubContext<WorkOrderHub> _hubContext)
         : IWorkOrderNotifier
     {
-        public Task NotifyWorkOrdersChangedAsync(CancellationToken ct = default)
+        public async Task NotifyWorkOrdersChangedAsync(CancellationToken ct = default)
         {
-             return _hubContext.Clients.All.SendAsync("workOrdersChanged", ct);
+             await _hubContext.Clients.All.SendAsync("workOrdersChanged", ct);
         }
     }
 }

@@ -20,10 +20,10 @@ namespace MechanicShop.Application
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
-                cfg.AddBehavior(typeof(ValidationBehavior<,>));
-                cfg.AddBehavior(typeof(PerformanceBehaviour<,>));
-                cfg.AddBehavior(typeof(UnhandledExceptionBehaviour<,>));
-                cfg.AddBehavior(typeof(CachingBehavior<,>));
+                cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+                cfg.AddOpenBehavior(typeof(PerformanceBehaviour<,>));
+                cfg.AddOpenBehavior(typeof(UnhandledExceptionBehaviour<,>));
+                cfg.AddOpenBehavior(typeof(CachingBehavior<,>));
             });
 
             return services;

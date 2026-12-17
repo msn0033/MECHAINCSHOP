@@ -10,7 +10,7 @@ namespace MechanicShop.Domain.RepairTasks
 {
     public sealed class RepairTask : AuditableEntity
     {
-        public string? Name { get; private set; }
+        public string Name { get; private set; }
         public decimal LaborCost { get; private set; }
         public RepairDurationInMinutes EstimatedDurationInMins { get; private set; }
         private readonly List<Part> _parts = [];
@@ -72,12 +72,12 @@ namespace MechanicShop.Domain.RepairTasks
 
         public Result<Updated> UpsertParts(List<Part> parts)
         {
-            if (parts is null)
-            {
-                throw new ArgumentNullException(nameof(parts));
-            }
+          
+            ArgumentNullException.ThrowIfNull(parts);
 
+            // Remove parts that no longer exist
             _parts.RemoveAll(element => parts.All(x => x.Id != element.Id));
+
             foreach (var part in parts)
             {
                 var existing = _parts.FirstOrDefault(x => x.Id == part.Id);

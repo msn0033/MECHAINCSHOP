@@ -31,7 +31,7 @@ namespace MechanicShop.Infrastructure.Data.Configurations
             builder.Property(wo => wo.EndAtUtc)
                 .IsRequired();
 
-            builder.Property(wo => wo.Discount)
+            builder.Property(wo => wo.DiscountAmount)
                 .HasPrecision(18, 2);
 
             builder.Property(wo => wo.Tax)

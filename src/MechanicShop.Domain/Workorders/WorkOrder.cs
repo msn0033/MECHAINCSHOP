@@ -24,7 +24,12 @@ namespace MechanicShop.Domain.Workorders
         public Vehicle? Vehicle { get; set; }
 
         public Invoice? Invoice { get; set; }
-        public decimal? Discount { get; private set; }
+
+        //Discount
+        public DiscountType? DiscountTypeApplied { get; private set; }
+        public decimal ? DiscountValue { get; private set; }
+        public decimal ? DiscountAmount { get; private set; }
+
         public decimal? Tax { get; private set; }
         public decimal? TotalPartsCost => _repairTasks.SelectMany(rt => rt.Parts).Sum(p => p.Cost);
         public decimal? TotalLaborCost => _repairTasks.Sum(rt => rt.LaborCost);

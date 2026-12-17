@@ -72,7 +72,7 @@ namespace MechanicShop.Application.Features.Scheduling.Queries.GetDailySchedule
                                 StartAt = wo.StartAtUtc,
                                 EndAt = wo.EndAtUtc,
                                 Vehicle = FormatVehicleInfo(wo.Vehicle!),
-                                Labor = wo.Labor?.ToDo(),
+                                Labor = wo.Labor?.ToDto(),
                                 IsOccupied = true,
                                 IsAvailable = true,
                                 // RepairTasks = [..wo.RepairTasks.ToList().ConvertAll(rt=>rt.ToDto())],

@@ -13,7 +13,7 @@ namespace MechanicShop.Application.Features.Customers.Queries.GetCustomers
           :ICachedQuery<Result<List<CustomerDto>>>
     {
         public string CacheKey => "customers";
-        public string[] Tags => ["customers"];
+        public string[] Tags => ["customer"];
         public TimeSpan Expiration => TimeSpan.FromMinutes(5);
     }
 }

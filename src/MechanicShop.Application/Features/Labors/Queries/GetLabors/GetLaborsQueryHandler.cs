@@ -18,7 +18,7 @@ namespace MechanicShop.Application.Features.Labors.Queries.GetLabors
         {
             var labors =await  _context.Employees.AsNoTracking().Where(x => x.Role == Domain.Identity.Role.Labor).ToListAsync(ct);
           
-            return labors.ToDos();
+            return labors.ToDtos();
         }
     }
 }

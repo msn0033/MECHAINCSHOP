@@ -8,8 +8,10 @@ using MechanicShop.Domain.RepairTasks.Parts;
 using MechanicShop.Domain.Workorders;
 using MechanicShop.Domain.Workorders.Enums;
 using MechanicShop.Infrastructure.Identity;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 
@@ -33,6 +35,7 @@ namespace MechanicShop.Infrastructure.Data
         {
             try
             {
+                // إنشاء قاعدة البيانات والجداول تلقائياً إذا لم تكن موجودة مسبقاً
                 await _context.Database.EnsureCreatedAsync();
 
 
@@ -250,6 +253,23 @@ namespace MechanicShop.Infrastructure.Data
 
         }
 
+    }
+
+    public static class InitialiserExtensions
+    {
+        // Initialize the database and seed initial application data
+        public static async Task InitialiseDatabaseAsync ( this WebApplication app)
+        {
+            // إنشاء نطاق مستقل لإدارة الخدمات ذات دورة الحياة Scoped
+            using var scop = app.Services.CreateScope();
+            // الحصول على خدمة تهيئة قاعدة البيانات من Dependency Injection
+            var initialiser = scop.ServiceProvider.GetRequiredService<ApplicationDbContextInitialiser>();
+            // إنشاء قاعدة البيانات وتطبيق عمليات الترحيل (Migrations)
+            await initialiser.InitialiseAsync();
+            // إضافة البيانات الأولية إلى قاعدة البيانات (Seed Data)
+            await initialiser.SeedAsync();
+
+        }
     }
 
 }

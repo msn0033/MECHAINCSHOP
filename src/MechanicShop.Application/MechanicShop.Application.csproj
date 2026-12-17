@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.11" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -16,10 +16,28 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Labors\Commands\Create\" />
-    <Folder Include="Features\Labors\Commands\Remove\" />
-    <Folder Include="Features\Labors\Commands\Update\" />
-    <Folder Include="Features\Labors\Queries\Get_ById\" />
+    <Folder Include="Features\Identity\Commands\Authentication\ChangePassword\" />
+    <Folder Include="Features\Identity\Commands\Authentication\ForgotPassword\" />
+    <Folder Include="Features\Identity\Commands\Authentication\ResetPassword\" />
+    <Folder Include="Features\Identity\Commands\Authentication\RefreshToken\" />
+    <Folder Include="Features\Identity\Commands\Authentication\NewFolder - Copy %286%29\" />
+    <Folder Include="Features\Identity\Commands\Authentication\Register\" />
+    <Folder Include="Features\Identity\Commands\Authentication\Login\" />
+    <Folder Include="Features\Identity\Commands\Roles\DeleteRole\" />
+    <Folder Include="Features\Identity\Commands\Roles\AssignRoleToUser\" />
+    <Folder Include="Features\Identity\Commands\Roles\RemoveRoleFromUser\" />
+    <Folder Include="Features\Identity\Commands\Roles\UpdateRole\" />
+    <Folder Include="Features\Identity\Commands\Roles\CreateRole\" />
+    <Folder Include="Features\Identity\Queries\Roles\GetUserRoles\" />
+    <Folder Include="Features\Identity\Queries\Roles\GetRoleById\" />
+    <Folder Include="Features\Identity\Queries\Roles\GetAllRoles\" />
+    <Folder Include="Features\Identity\Queries\Users\GetCurrentUser\" />
+    <Folder Include="Features\Identity\Queries\Users\GetAllUsers\" />
+    <Folder Include="Features\Identity\Queries\Users\GetUserById\" />
+    <Folder Include="Features\WorkOrders\Commands\Remove\" />
+    <Folder Include="Features\WorkOrders\Commands\Update\" />
+    <Folder Include="Features\WorkOrders\Queries\Get_ById\" />
+    <Folder Include="Features\WorkOrders\Queries\Get_s\" />
     <Folder Include="Features\NewFolder\Commands\Create\" />
     <Folder Include="Features\NewFolder\Commands\Remove\" />
     <Folder Include="Features\NewFolder\Commands\Update\" />

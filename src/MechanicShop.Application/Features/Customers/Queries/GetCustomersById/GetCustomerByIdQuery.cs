@@ -10,8 +10,8 @@ namespace MechanicShop.Application.Features.Customers.Queries.GetCustomersById
     public sealed record GetCustomerByIdQuery(Guid CustomerId)
         : ICachedQuery<Result<CustomerDto>>
     {
-        public string CacheKey => "customers";
-        public string[] Tags => ["customers"];
+        public string CacheKey => $"customer_{CustomerId}";
+        public string[] Tags => ["customer"];
         public TimeSpan Expiration => TimeSpan.FromMinutes(5);
     }
 }

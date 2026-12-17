@@ -54,7 +54,7 @@ namespace MechanicShop.Application.Features.Customers.Mappers
         {
             ArgumentNullException.ThrowIfNull(entity, nameof(entity));
 
-            ; return [.. entity?.Select(e => e.ToDto()) ?? []];
+            return [.. entity?.Select(e => e.ToDto()) ?? []];
         }
     }
 }
