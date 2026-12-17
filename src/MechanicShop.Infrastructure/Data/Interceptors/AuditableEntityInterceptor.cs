@@ -38,6 +38,13 @@ namespace MechanicShop.Infrastructure.Data.Interceptors
                     {
                         entry.Entity.CreatedBy = _user.Id;
                         entry.Entity.CreatedAtUtc = utcNow;
+                        continue;
+                    }
+
+                    if (entry.State == EntityState.Modified || entry.HasChangedOwnedEntities())
+                    {
+                        entry.Entity.LastModifiedBy = _user.Id;
+                        entry.Entity.LastModifiedUtc = utcNow;
                     }
 
                     foreach (var ownedEntry in entry.References)

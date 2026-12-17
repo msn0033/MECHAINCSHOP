@@ -33,18 +33,29 @@ namespace MechanicShop.Infrastructure
             var connectionString = configuration.GetConnectionString("DefaultConnection");
             ArgumentNullException.ThrowIfNull(connectionString);
 
+
+            // تسجيل معترض التدقيق
             services.AddScoped<ISaveChangesInterceptor, AuditableEntityInterceptor>();
 
 
-            // Rigister EFCore
+            // Register EF Core database context
+            // تسجيل سياق قاعدة البيانات باستخدام Entity Framework Core
             services.AddDbContext<AppDbContext>((provider, options) => 
             {
+                // Register all SaveChanges interceptors to monitor or modify database save operations
+                // إضافة جميع المعترضات لمراقبة أو تنفيذ عمليات إضافية عند حفظ التغييرات
                 options.AddInterceptors(provider.GetServices<ISaveChangesInterceptor>());
+
+                // Configure SQL Server as the database provider using the connection string
+                // تحديد SQL Server كمزود لقاعدة البيانات باستخدام سلسلة الاتصال
                 options.UseSqlServer(connectionString);
               
             });
 
             //DI -> IAppDbContext in Application
+            // تسجيل واجهة IAppDbContext التابعة لطبقة Application
+            // وربطها بالتنفيذ AppDbContext المسجل مسبقاً في Dependency Injection
+            // لضمان استخدام نفس النسخة ضمن نطاق الطلب الواحد (Scoped)
             services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
           
             // Create Opbject 
